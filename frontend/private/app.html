@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eco_tecamac · Panel</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="loader" class="loader">
+    <div class="loader-box"><div class="hoja">🌿</div><h1>eco_tecamac</h1><p>Preparando tu panel…</p><div class="barra"><span></span></div></div>
+  </div>
+
+  <header class="top">
+    <div class="top-in">
+      <div class="marca">🌿 eco_tecamac</div>
+      <nav class="nav" id="nav">
+        <a href="#inicio" class="activo">🏠 Inicio</a>
+        <a href="#mapa">🗺️ Mapa</a>
+        <a href="#huella">🌡️ Huella de carbono</a>
+        <a href="#agua">💧 Agua</a>
+        <a href="#residuos">♻️ Residuos</a>
+        <a href="#asistente">🤖 Asistente IA</a>
+      </nav>
+      <div class="acciones">
+        <span class="usuario" id="usuario"></span>
+        <button class="btn sec peq" id="btn-tema" title="Cambiar tema">🌓</button>
+        <button class="btn sec peq" id="btn-salir">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="panel">
+    <!-- INICIO -->
+    <section id="inicio" class="seccion activa">
+      <div class="hero">
+        <h2>Cuidar el planeta empieza en tu comunidad</h2>
+        <p>Explora los problemas ambientales de todo México, mide tu impacto y aprende a separar tus residuos.</p>
+        <a class="btn" href="#mapa">Explorar el mapa →</a>
+      </div>
+      <p class="muted" id="ultima"></p>
+      <div class="grid g3" style="margin-top:.8rem">
+        <div class="card stat"><div class="ic">🌡️</div><div class="num" id="s-huella">—</div><div class="muted">kg CO₂e/mes (último cálculo)</div></div>
+        <div class="card stat"><div class="ic">💧</div><div class="num" id="s-agua">—</div><div class="muted">litros/día (último cálculo)</div></div>
+        <div class="card stat"><div class="ic">♻️</div><div class="num" id="s-res">0</div><div class="muted">residuos separados</div></div>
+      </div>
+      <h3 style="margin:1.6rem 0 .8rem">Herramientas</h3>
+      <div class="grid g3">
+        <a class="card atajo" href="#huella"><div style="font-size:2rem">🌡️</div><h3>Huella de carbono</h3><p class="muted">Calcula tus emisiones mensuales por transporte, electricidad y alimentación.</p></a>
+        <a class="card atajo" href="#agua"><div style="font-size:2rem">💧</div><h3>Consumo de agua</h3><p class="muted">Descubre cuántos litros usas al día y dónde puedes ahorrar.</p></a>
+        <a class="card atajo" href="#residuos"><div style="font-size:2rem">♻️</div><h3>Clasificador de residuos</h3><p class="muted">Aprende en qué contenedor va cada cosa y lleva tu registro.</p></a>
+      </div>
+      <div class="card consejo"><div class="ic">💡</div><div><strong>Consejo ecológico</strong><div id="consejo" class="muted"></div></div></div>
+    </section>
+
+    <!-- MAPA -->
+    <section id="mapa" class="seccion">
+      <h2 class="titulo">Mapa ambiental de México</h2>
+      <p class="sub">Problemas y tesoros ambientales de todo el país. Filtra por tema, toca un punto o ubícate en el mapa.</p>
+      <div class="filtros" id="filtros"></div>
+      <div class="mapa-wrap">
+        <div id="mapa-cont" style="position:relative"><div id="mapa"></div></div>
+        <div class="lista-pts" id="lista-pts"></div>
+      </div>
+      <div style="margin-top:.8rem"><button class="btn sec peq" id="btn-ubicar">📍 Mi ubicación</button></div>
+    </section>
+
+    <!-- HUELLA -->
+    <section id="huella" class="seccion">
+      <h2 class="titulo">🌡️ Calculadora de huella de carbono</h2>
+      <p class="sub">Estimación mensual aproximada con fines educativos.</p>
+      <div class="grid g2">
+        <div class="card">
+          <form id="f-huella" novalidate>
+            <label for="h-km">Kilómetros en auto por semana</label>
+            <input id="h-km" type="number" min="0" max="5000" step="1" value="50">
+            <label for="h-kwh">Consumo de electricidad al mes (kWh)</label>
+            <input id="h-kwh" type="number" min="0" max="5000" step="1" value="150">
+            <label for="h-carne">Comidas con carne por semana</label>
+            <input id="h-carne" type="number" min="0" max="21" step="1" value="7">
+            <button class="btn" style="margin-top:1.1rem;width:100%" type="submit">Calcular y guardar</button>
+          </form>
+          <div id="r-huella"></div>
+        </div>
+        <div class="card"><h3>Mi historial</h3><div class="historial" id="h-lista"></div></div>
+      </div>
+    </section>
+
+    <!-- AGUA -->
+    <section id="agua" class="seccion">
+      <h2 class="titulo">💧 Calculadora de consumo de agua</h2>
+      <p class="sub">Calcula cuántos litros usas por día. La ONU y la OMS consideran suficientes entre 50 y 100 litros por persona al día para necesidades básicas.</p>
+      <div class="grid g2">
+        <div class="card">
+          <form id="f-agua" novalidate>
+            <div class="dos-col">
+              <div><label for="a-ducha">Minutos de regadera al día</label><input id="a-ducha" type="number" min="0" max="120" step="1" value="8"></div>
+              <div><label for="a-desc">Descargas del WC al día</label><input id="a-desc" type="number" min="0" max="50" step="1" value="5"></div>
+              <div><label for="a-tras">Veces que lavas trastes a mano al día</label><input id="a-tras" type="number" min="0" max="10" step="1" value="2"></div>
+              <div><label for="a-lav">Cargas de lavadora por semana</label><input id="a-lav" type="number" min="0" max="14" step="1" value="3"></div>
+            </div>
+            <label for="a-riego">Minutos de riego (manguera) al día</label>
+            <input id="a-riego" type="number" min="0" max="240" step="1" value="0">
+            <button class="btn" style="margin-top:1.1rem;width:100%" type="submit">Calcular y guardar</button>
+          </form>
+          <div id="r-agua"></div>
+        </div>
+        <div class="card"><h3>Mi historial</h3><div class="historial" id="a-lista"></div></div>
+      </div>
+    </section>
+
+    <!-- RESIDUOS -->
+    <section id="residuos" class="seccion">
+      <h2 class="titulo">♻️ Clasificador de residuos</h2>
+      <p class="sub">Busca un objeto, descubre su contenedor y registra cuando lo separes bien.</p>
+      <div class="grid g2">
+        <div class="card">
+          <div class="buscar"><input id="q-res" type="search" placeholder="Buscar: pilas, botella, cáscara…"></div>
+          <div class="filtros" id="f-res"></div>
+          <div class="items" id="items"></div>
+          <div class="card detalle" id="detalle" style="margin-top:1rem" hidden></div>
+        </div>
+        <div class="card">
+          <h3>Mis separaciones</h3>
+          <div class="cuentas" id="cuentas"></div>
+          <div class="historial" id="r-lista"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASISTENTE -->
+    <section id="asistente" class="seccion">
+      <h2 class="titulo">🤖 EcoBot · Asistente ambiental</h2>
+      <p class="sub">Pregúntame sobre agua, suelo y subsuelo, residuos, reciclaje, aire y más.</p>
+      <div class="card chat">
+        <div class="sugs" id="sugs"></div>
+        <div class="chat-msgs" id="msgs"></div>
+        <form class="chat-form" id="f-chat" autocomplete="off">
+          <input id="chat-in" type="text" maxlength="800" placeholder="Escribe tu pregunta…" aria-label="Mensaje">
+          <button class="btn" type="submit">Enviar</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="pie">🌿 eco_tecamac · Proyecto escolar · Datos y factores aproximados con fines educativos</div>
+  <div id="toast" role="status"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/cookies.js"></script>
+  <script src="/privado/app.js"></script>
+  <script src="/privado/mapa.js"></script>
+  <script src="/privado/apps.js"></script>
+  <script src="/privado/asistente.js"></script>
+</body>
+</html>

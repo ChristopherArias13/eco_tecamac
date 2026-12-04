@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eco_tecamac · Iniciar sesión</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="loader" class="loader">
+    <div class="loader-box">
+      <div class="hoja">🌿</div>
+      <h1>eco_tecamac</h1>
+      <p id="loader-txt">Cargando ecosistema…</p>
+      <div class="barra"><span></span></div>
+    </div>
+  </div>
+
+  <main class="auth-wrap">
+    <section class="auth-hero">
+      <div class="marca">🌿 eco_tecamac</div>
+      <h2>Cuidemos <span>México</span> desde Tecámac</h2>
+      <p>Mapa ambiental del país, asistente con IA y herramientas para medir tu huella de carbono, tu consumo de agua y separar bien tus residuos.</p>
+      <div class="pildoras"><span>💧 Agua</span><span>🌍 Suelo y subsuelo</span><span>♻️ Residuos</span><span>🌫️ Aire</span><span>🌳 Biodiversidad</span></div>
+    </section>
+
+    <section class="card">
+      <div class="tabs" id="tabs">
+        <button type="button" data-tab="login" class="activo">Iniciar sesión</button>
+        <button type="button" data-tab="registro">Crear cuenta</button>
+      </div>
+
+      <form id="form-login" novalidate>
+        <label for="l-email">Correo</label>
+        <input id="l-email" type="email" autocomplete="username" placeholder="tu@correo.com" required>
+        <label for="l-pass">Contraseña</label>
+        <input id="l-pass" type="password" autocomplete="current-password" required>
+        <label class="check"><input id="l-recordar" type="checkbox"> Recordarme en este equipo</label>
+        <div id="dias-box" class="dias-box" hidden>
+          <label for="l-dias" style="margin-top:0">Mantener mi sesión: <strong id="dias-val">30</strong> días <span class="muted">(30 a 100)</span></label>
+          <input id="l-dias" type="range" min="30" max="100" value="30">
+        </div>
+        <button class="btn" style="width:100%;margin-top:1rem" type="submit">Entrar</button>
+        <button type="button" class="enlace" data-ir="recuperar">¿Olvidaste tu contraseña?</button>
+      </form>
+
+      <form id="form-registro" hidden novalidate>
+        <label for="r-nombre">Nombre</label>
+        <input id="r-nombre" type="text" autocomplete="name" maxlength="80" required>
+        <label for="r-email">Correo</label>
+        <input id="r-email" type="email" autocomplete="email" required>
+        <label for="r-pass">Contraseña</label>
+        <input id="r-pass" type="password" autocomplete="new-password" placeholder="8+ caracteres, letras y números" required>
+        <label for="r-pass2">Confirmar contraseña</label>
+        <input id="r-pass2" type="password" autocomplete="new-password" required>
+        <button class="btn" style="width:100%;margin-top:1.2rem" type="submit">Crear mi cuenta</button>
+      </form>
+
+      <form id="form-recuperar" hidden novalidate>
+        <h3>Recuperar contraseña</h3>
+        <p class="muted">Escribe tu correo y generaremos un enlace de un solo uso.</p>
+        <label for="c-email">Correo</label>
+        <input id="c-email" type="email" required>
+        <button class="btn" style="width:100%;margin-top:1.2rem" type="submit">Generar enlace</button>
+        <button type="button" class="enlace" data-ir="login">← Volver</button>
+      </form>
+
+      <form id="form-restablecer" hidden novalidate>
+        <h3>Nueva contraseña</h3>
+        <label for="n-pass">Nueva contraseña</label>
+        <input id="n-pass" type="password" autocomplete="new-password" placeholder="8+ caracteres, letras y números" required>
+        <button class="btn" style="width:100%;margin-top:1.2rem" type="submit">Guardar contraseña</button>
+      </form>
+
+      <div id="msg" class="msg" role="alert"></div>
+    </section>
+  </main>
+
+  <script src="/js/cookies.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
