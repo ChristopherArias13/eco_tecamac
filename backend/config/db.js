@@ -8,6 +8,7 @@ const base = {
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || ''
 };
+if (process.env.DB_SSL === 'true') base.ssl = { rejectUnauthorized: false };
 const DB_NAME = process.env.DB_NAME || 'eco_tecamac';
 let pool;
 
@@ -28,3 +29,4 @@ async function initDb() {
 
 const db = () => pool;
 module.exports = { initDb, db };
+
